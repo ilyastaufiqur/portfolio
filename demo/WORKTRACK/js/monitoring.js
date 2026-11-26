@@ -1,0 +1,10 @@
+
+document.addEventListener("DOMContentLoaded",()=>{
+ const $=id=>document.getElementById(id);
+ function fillSelect(){WT.populateSelect($("progressJob"),WT.jobs().map(j=>({name:j.name,id:j.id})).map(j=>({name:j.name+" ("+j.id+")",value:j.id})), "Pilih pekerjaan");Array.from($("progressJob").options).forEach((o,i)=>{if(i)o.value=WT.jobs()[i-1].id})}
+ function render(){const q=$("monitorSearch").value.toLowerCase(),s=$("monitorStatus").value,box=$("monitorCards");box.replaceChildren();const list=WT.jobs().filter(j=>(j.name+" "+j.id).toLowerCase().includes(q)&&(!s||j.status===s));if(!list.length){box.append(WT.el("div","empty-state","Belum ada pekerjaan."));return}
+ list.forEach(j=>{const card=WT.el("article","monitor-card"),top=WT.el("div","monitor-card-top"),info=WT.el("div");info.append(WT.el("h3","",j.name),WT.el("p","",j.id+" · "+j.category));top.append(info,WT.badge(j.status,WT.statusClass(j.status)));card.append(top);const track=WT.el("div","progress-track"),fill=WT.el("div","progress-fill");fill.style.width=j.progress+"%";track.append(fill);card.append(track);const meta=WT.el("div","monitor-meta");meta.append(WT.el("span","",`Progres ${j.progress}%`),WT.el("span","",`Petugas: ${j.assignee||"-"}`),WT.el("span","",`Deadline: ${WT.fmtDate(j.deadline)}`));card.append(meta);const note=WT.el("p","",j.description||"Belum ada deskripsi.");card.append(note);box.append(card)});
+ }
+ $("progressForm").addEventListener("submit",e=>{e.preventDefault();const id=$("progressJob").value,j=WT.jobs().find(x=>x.id===id);if(!j){WT.toast("Pilih pekerjaan terlebih dahulu.",true);return}const p=Math.max(0,Math.min(100,Number($("progressValue").value)));j.progress=p;j.status=p===100?"Selesai":$("progressStatus").value;if(p===0&&j.status==="Selesai")j.status="Belum Mulai";WT.updateJob(j);WT.log("Progres diperbarui",j.name+" menjadi "+p+"%. Catatan: "+$("progressNote").value.trim());$("progressForm").reset();render();WT.toast("Perkembangan pekerjaan disimpan.")});
+ ["monitorSearch","monitorStatus"].forEach(id=>$(id).addEventListener("input",render));fillSelect();render();
+});

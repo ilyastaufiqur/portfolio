@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <title>SIMAGENDA — Administrasi Agenda & Kegiatan</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head><body data-page="kategori" data-root="../">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a aria-label="SIMAGENDA beranda" class="brand" href="../index.html">
+<span class="brand-mark">S</span><span><b>SIMAGENDA</b><small>Administrasi Kegiatan</small></span>
+</a>
+    <nav aria-label="Navigasi utama" class="nav-list">
+<a class="nav-link active" data-page="dashboard" href="../index.html"><span>▦</span>Dashboard</a>
+<a class="nav-link" data-page="agenda" href="../pages/agenda.html"><span>▣</span>Agenda Kegiatan</a>
+<a class="nav-link" data-page="rapat" href="../pages/rapat.html"><span>◷</span>Jadwal Rapat</a>
+<a class="nav-link" data-page="kalender" href="../pages/kalender.html"><span>▦</span>Kalender</a>
+<a class="nav-link" data-page="notifikasi" href="../pages/notifikasi.html"><span>♧</span>Notifikasi <em id="navUnread">0</em></a>
+<div class="side-label">ADMINISTRASI KEGIATAN</div>
+<a class="nav-link" data-page="undangan" href="../pages/undangan.html"><span>✉</span>Undangan</a>
+<a class="nav-link" data-page="hadir" href="../pages/hadir.html"><span>☷</span>Daftar Hadir</a>
+<a class="nav-link" data-page="notulen" href="../pages/notulen.html"><span>▤</span>Notulen</a>
+<a class="nav-link" data-page="tindaklanjut" href="../pages/tindaklanjut.html"><span>✓</span>Tindak Lanjut</a>
+<a class="nav-link" data-page="dokumen" href="../pages/dokumen.html"><span>▧</span>Dokumen Kegiatan</a>
+<a class="nav-link" data-page="arsip" href="../pages/arsip.html"><span>▣</span>Arsip Kegiatan</a>
+<div class="side-label">PELAPORAN &amp; KONFIGURASI</div>
+<a class="nav-link" data-page="laporan" href="../pages/laporan.html"><span>▥</span>Laporan</a>
+<a class="nav-link" data-page="kategori" href="../pages/kategori.html"><span>◇</span>Kategori</a>
+<a class="nav-link" data-page="aktivitas" href="../pages/aktivitas.html"><span>↺</span>Log Aktivitas</a>
+<a class="nav-link" data-page="pengaturan" href="../pages/pengaturan.html"><span>⚙</span>Pengaturan</a>
+</nav>
+    <div class="sidebar-foot"><span class="status-dot"></span> Penyimpanan lokal aktif</div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar">
+<button aria-label="Buka menu" class="icon-btn mobile-menu" id="menuToggle">☰</button>
+<div class="breadcrumb"><span>SIMAGENDA</span><b>/</b><strong id="pageTitle">Dashboard</strong></div>
+<div class="top-actions">
+<label class="global-search"><span>⌕</span><input aria-label="Pencarian global" id="globalSearch" placeholder="Cari agenda, rapat, tindak lanjut..."/></label>
+<button aria-label="Ganti tema" class="icon-btn" id="themeToggle" title="Ganti tema">◐</button>
+<button aria-label="Notifikasi" class="icon-btn notification-btn" id="notificationShortcut" title="Buka notifikasi">♧<i id="topUnread">0</i></button>
+</div>
+</header>
+    <div class="content-wrap">
+      <section class="page active" id="page-kategori">
+<div class="page-heading"><div><p class="eyebrow">REFERENSI DATA</p><h1>Kategori</h1><p class="muted">Sesuaikan jenis kegiatan dengan kebutuhan organisasi.</p></div><button class="btn primary" id="addCategory">＋ Tambah kategori</button></div>
+<div class="panel"><div class="table-wrap"><table><thead><tr><th>Nama kategori</th><th>Deskripsi</th><th>Jumlah agenda</th><th>Aksi</th></tr></thead><tbody id="categoryTable"></tbody></table></div></div>
+</section>
+    </div>
+    <footer class="app-footer">SIMAGENDA <span>•</span> Administrasi Agenda dan Kegiatan <span>•</span> Data tersimpan secara lokal</footer>
+  </main>
+</div>
+<div aria-labelledby="modalTitle" aria-modal="true" class="modal-backdrop hidden" id="modalBackdrop" role="dialog">
+<div class="modal"><div class="modal-head"><div><p class="eyebrow">FORMULIR SIMAGENDA</p><h2 id="modalTitle">Tambah data</h2></div><button aria-label="Tutup" class="icon-btn" id="closeModal">×</button></div><form id="modalForm"><div class="form-grid" id="modalFields"></div><div class="modal-actions"><button class="btn secondary" id="cancelModal" type="button">Batal</button><button class="btn primary" id="saveModal">Simpan data</button></div></form></div>
+</div>
+<div aria-live="polite" class="toast-region" id="toastRegion"></div>
+<script src="../js/app.js"></script>
+</body>
+</html>

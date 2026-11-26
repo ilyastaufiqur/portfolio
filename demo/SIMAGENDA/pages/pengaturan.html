@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <title>SIMAGENDA — Administrasi Agenda & Kegiatan</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head><body data-page="pengaturan" data-root="../">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a aria-label="SIMAGENDA beranda" class="brand" href="../index.html">
+<span class="brand-mark">S</span><span><b>SIMAGENDA</b><small>Administrasi Kegiatan</small></span>
+</a>
+    <nav aria-label="Navigasi utama" class="nav-list">
+<a class="nav-link active" data-page="dashboard" href="../index.html"><span>▦</span>Dashboard</a>
+<a class="nav-link" data-page="agenda" href="../pages/agenda.html"><span>▣</span>Agenda Kegiatan</a>
+<a class="nav-link" data-page="rapat" href="../pages/rapat.html"><span>◷</span>Jadwal Rapat</a>
+<a class="nav-link" data-page="kalender" href="../pages/kalender.html"><span>▦</span>Kalender</a>
+<a class="nav-link" data-page="notifikasi" href="../pages/notifikasi.html"><span>♧</span>Notifikasi <em id="navUnread">0</em></a>
+<div class="side-label">ADMINISTRASI KEGIATAN</div>
+<a class="nav-link" data-page="undangan" href="../pages/undangan.html"><span>✉</span>Undangan</a>
+<a class="nav-link" data-page="hadir" href="../pages/hadir.html"><span>☷</span>Daftar Hadir</a>
+<a class="nav-link" data-page="notulen" href="../pages/notulen.html"><span>▤</span>Notulen</a>
+<a class="nav-link" data-page="tindaklanjut" href="../pages/tindaklanjut.html"><span>✓</span>Tindak Lanjut</a>
+<a class="nav-link" data-page="dokumen" href="../pages/dokumen.html"><span>▧</span>Dokumen Kegiatan</a>
+<a class="nav-link" data-page="arsip" href="../pages/arsip.html"><span>▣</span>Arsip Kegiatan</a>
+<div class="side-label">PELAPORAN &amp; KONFIGURASI</div>
+<a class="nav-link" data-page="laporan" href="../pages/laporan.html"><span>▥</span>Laporan</a>
+<a class="nav-link" data-page="kategori" href="../pages/kategori.html"><span>◇</span>Kategori</a>
+<a class="nav-link" data-page="aktivitas" href="../pages/aktivitas.html"><span>↺</span>Log Aktivitas</a>
+<a class="nav-link" data-page="pengaturan" href="../pages/pengaturan.html"><span>⚙</span>Pengaturan</a>
+</nav>
+    <div class="sidebar-foot"><span class="status-dot"></span> Penyimpanan lokal aktif</div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar">
+<button aria-label="Buka menu" class="icon-btn mobile-menu" id="menuToggle">☰</button>
+<div class="breadcrumb"><span>SIMAGENDA</span><b>/</b><strong id="pageTitle">Dashboard</strong></div>
+<div class="top-actions">
+<label class="global-search"><span>⌕</span><input aria-label="Pencarian global" id="globalSearch" placeholder="Cari agenda, rapat, tindak lanjut..."/></label>
+<button aria-label="Ganti tema" class="icon-btn" id="themeToggle" title="Ganti tema">◐</button>
+<button aria-label="Notifikasi" class="icon-btn notification-btn" id="notificationShortcut" title="Buka notifikasi">♧<i id="topUnread">0</i></button>
+</div>
+</header>
+    <div class="content-wrap">
+      <section class="page active" id="page-pengaturan">
+<div class="page-heading"><div><p class="eyebrow">KONFIGURASI APLIKASI</p><h1>Pengaturan</h1><p class="muted">Atur identitas organisasi, tampilan, notifikasi, dan pencadangan.</p></div></div>
+<div class="settings-grid">
+<article class="panel"><h2>Identitas organisasi</h2><form class="form-stack" id="orgForm"><label>Nama organisasi<input class="control" name="orgName" placeholder="Nama instansi / organisasi"/></label><label>Alamat<textarea class="control" name="orgAddress" rows="2"></textarea></label><label>Telepon / email<input class="control" name="orgContact"/></label><label>Nama pimpinan<input class="control" name="leader"/></label><label>Jabatan pimpinan<input class="control" name="leaderTitle"/></label><button class="btn primary">Simpan identitas</button></form></article>
+<article class="panel"><h2>Tampilan aplikasi</h2><div class="form-stack"><label>Mode tampilan<select class="control" id="themeSelect"><option value="system">Ikuti sistem perangkat</option><option value="light">Mode terang</option><option value="dark">Mode gelap</option></select></label><p class="muted small">Tema diterapkan langsung pada seluruh halaman dan disimpan di browser.</p></div><hr/><h2>Pengaturan notifikasi</h2><form class="form-stack" id="notificationSettings"><label class="check-row"><input checked="" name="agendaReminder" type="checkbox"/> Pengingat agenda mendatang</label><label>Pengingat agenda<select class="control" name="agendaDays"><option value="1">1 hari sebelumnya</option><option selected="" value="3">3 hari sebelumnya</option><option value="7">7 hari sebelumnya</option></select></label><label class="check-row"><input checked="" name="followReminder" type="checkbox"/> Pengingat tenggat tindak lanjut</label><label>Pengingat tindak lanjut<select class="control" name="followDays"><option value="1">1 hari sebelumnya</option><option selected="" value="3">3 hari sebelumnya</option></select></label><label class="check-row"><input checked="" name="scheduleChanges" type="checkbox"/> Perubahan jadwal</label><label class="check-row"><input checked="" name="overdueReminder" type="checkbox"/> Tindak lanjut terlambat</label><button class="btn primary">Simpan pengaturan notifikasi</button></form></article>
+<article class="panel"><h2>Backup &amp; pemulihan</h2><p class="muted small">Backup mencakup data aplikasi dan lampiran yang disimpan melalui menu dokumen.</p><div class="button-row wrap"><button class="btn primary" id="backupData">Unduh backup ZIP</button><label class="btn secondary file-button">Pulihkan backup<input accept=".json,.zip" id="restoreData" type="file"/></label></div><p class="muted small" id="backupStatus"></p></article>
+<article class="panel"><h2>Data demonstrasi</h2><p class="muted small">Isi contoh agenda dan tindak lanjut untuk mencoba aplikasi. Data contoh hanya ditambahkan jika data masih kosong.</p><button class="btn secondary" id="seedData">Tambahkan data contoh</button><hr/><button class="btn danger-outline" id="resetData">Reset seluruh data aplikasi</button></article>
+</div>
+</section>
+    </div>
+    <footer class="app-footer">SIMAGENDA <span>•</span> Administrasi Agenda dan Kegiatan <span>•</span> Data tersimpan secara lokal</footer>
+  </main>
+</div>
+<div aria-labelledby="modalTitle" aria-modal="true" class="modal-backdrop hidden" id="modalBackdrop" role="dialog">
+<div class="modal"><div class="modal-head"><div><p class="eyebrow">FORMULIR SIMAGENDA</p><h2 id="modalTitle">Tambah data</h2></div><button aria-label="Tutup" class="icon-btn" id="closeModal">×</button></div><form id="modalForm"><div class="form-grid" id="modalFields"></div><div class="modal-actions"><button class="btn secondary" id="cancelModal" type="button">Batal</button><button class="btn primary" id="saveModal">Simpan data</button></div></form></div>
+</div>
+<div aria-live="polite" class="toast-region" id="toastRegion"></div>
+<script src="../js/app.js"></script>
+</body>
+</html>

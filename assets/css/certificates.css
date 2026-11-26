@@ -1,0 +1,106 @@
+/* ITR Certificates section - styles are namespaced to avoid affecting your existing site. */
+.itr-certificates {
+  --itr-cert-accent: #f97316;
+  --itr-cert-text: #f4f4f5;
+  --itr-cert-muted: #a1a1aa;
+  --itr-cert-panel: rgba(255, 255, 255, .045);
+  --itr-cert-border: rgba(255, 255, 255, .12);
+
+  padding: clamp(64px, 9vw, 110px) 20px;
+  color: var(--itr-cert-text);
+
+  /* DARK BACKGROUND */
+  background: linear-gradient(
+    135deg,
+    #09090f 0%,
+    #151521 50%,
+    #09090f 100%
+  );
+
+  min-height: 100vh;
+}
+.back-portfolio{
+  background: linear-gradient(
+    135deg,
+    #09090f 0%,
+    #151521 50%,
+    #09090f 100%
+  );
+}
+.itr-certificates * { box-sizing: border-box; }
+.itr-certificates__container { width: min(1120px, 100%); margin: 0 auto; }
+.itr-certificates__heading { max-width: 680px; margin: 0 auto 42px; text-align: center; }
+.itr-certificates__eyebrow {
+  margin: 0 0 12px; color: var(--itr-cert-accent); font-size: .76rem;
+  font-weight: 800; letter-spacing: .2em;
+}
+.itr-certificates__heading h2 {
+  margin: 0; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1;
+  font-weight: 800; letter-spacing: -.04em;
+}
+.itr-certificates__heading h2 span { color: var(--itr-cert-accent); }
+.itr-certificates__intro { margin: 16px auto 0; color: var(--itr-cert-muted); line-height: 1.7; }
+.itr-certificates__grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px;
+}
+.itr-certificate-card {
+  overflow: hidden; border: 1px solid var(--itr-cert-border); border-radius: 18px;
+  background: var(--itr-cert-panel); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.itr-certificate-card:hover {
+  transform: translateY(-6px); border-color: rgba(249, 115, 22, .55);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, .22);
+}
+.itr-certificate-card__preview {
+  position: relative; display: block; width: 100%; padding: 0; border: 0;
+  background: #18181b; cursor: zoom-in; overflow: hidden; aspect-ratio: 16 / 10;
+}
+.itr-certificate-card__preview img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: center;
+  transition: transform .35s ease; 
+}
+.itr-certificate-card:hover .itr-certificate-card__preview img { transform: scale(1.045); }
+.itr-certificate-card__zoom {
+  position: absolute; inset: auto 12px 12px auto; padding: 7px 11px; border-radius: 999px;
+  color: #fff; background: rgba(0, 0, 0, .72); font-size: .75rem; font-weight: 700;
+}
+.itr-certificate-card__body { padding: 20px; }
+.itr-certificate-card__label {
+  color: var(--itr-cert-accent); font-size: .68rem; font-weight: 800; letter-spacing: .15em;
+}
+.itr-certificate-card__body h3 { margin: 9px 0 8px; font-size: 1.12rem; line-height: 1.35; }
+.itr-certificate-card__issuer, .itr-certificate-card__date {
+  margin: 0 0 7px; color: var(--itr-cert-muted); font-size: .88rem; line-height: 1.5;
+}
+.itr-certificate-card__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.itr-cert-button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 36px;
+  padding: 8px 12px; border: 1px solid var(--itr-cert-border); border-radius: 8px;
+  font: inherit; font-size: .78rem; font-weight: 750; text-decoration: none; cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.itr-cert-button:hover { transform: translateY(-1px); }
+.itr-cert-button--primary { color: #fff; background: var(--itr-cert-accent); border-color: var(--itr-cert-accent); }
+.itr-cert-button--primary:hover { background: #ea580c; }
+.itr-cert-button--secondary { color: var(--itr-cert-text); background: transparent; }
+.itr-cert-button--secondary:hover, .itr-cert-button--text:hover { border-color: var(--itr-cert-accent); }
+.itr-cert-button--text { color: var(--itr-cert-accent); background: transparent; }
+.itr-cert-modal {
+  position: fixed; z-index: 99999; inset: 0; display: grid; place-items: center;
+  padding: 5vh 4vw; background: rgba(0, 0, 0, .9);
+}
+.itr-cert-modal[hidden] { display: none; }
+.itr-cert-modal__image { display: block; max-width: 92vw; max-height: 88vh; object-fit: contain; }
+.itr-cert-modal__close {
+  position: absolute; top: 18px; right: 24px; width: 44px; height: 44px;
+  border: 1px solid rgba(255,255,255,.4); border-radius: 50%; color: #fff;
+  background: rgba(255,255,255,.1); font-size: 30px; line-height: 1; cursor: pointer;
+}
+@media (max-width: 850px) {
+  .itr-certificates__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .itr-certificates { padding-inline: 16px; }
+  .itr-certificates__grid { grid-template-columns: 1fr; gap: 16px; }
+  .itr-certificate-card__body { padding: 17px; }
+}

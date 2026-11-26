@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WORKTRACK - Sistem Monitoring dan Administrasi Pekerjaan">
+  <title>Data Pekerjaan | WORKTRACK</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pekerjaan.css">
+  <script src="../js/app.js" defer></script>
+  <script src="../js/pekerjaan.js" defer></script>
+</head>
+<body>
+  <div class="app-layout">
+    
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">W</span><span><strong>WORKTRACK</strong><small>Work Monitoring System</small></span>
+      </a>
+      <div class="nav-caption">MENU UTAMA</div>
+      <nav class="nav-menu"><a class="nav-link" href="../index.html"><span class="nav-icon" aria-hidden="true">▦</span><span>Dashboard</span></a><a class="nav-link active" href="pekerjaan.html"><span class="nav-icon" aria-hidden="true">▤</span><span>Data Pekerjaan</span></a><a class="nav-link" href="monitoring.html"><span class="nav-icon" aria-hidden="true">▥</span><span>Monitoring</span></a><a class="nav-link" href="petugas.html"><span class="nav-icon" aria-hidden="true">♙</span><span>Data Petugas</span></a><a class="nav-link" href="kalender.html"><span class="nav-icon" aria-hidden="true">▦</span><span>Kalender</span></a><a class="nav-link" href="deadline.html"><span class="nav-icon" aria-hidden="true">◷</span><span>Deadline</span></a></nav>
+      <div class="nav-caption">ADMINISTRASI</div>
+      <nav class="nav-menu"><a class="nav-link" href="laporan.html"><span class="nav-icon" aria-hidden="true">▧</span><span>Laporan</span></a><a class="nav-link" href="kategori.html"><span class="nav-icon" aria-hidden="true">◆</span><span>Kategori</span></a><a class="nav-link" href="aktivitas.html"><span class="nav-icon" aria-hidden="true">◴</span><span>Aktivitas</span></a><a class="nav-link" href="pengaturan.html"><span class="nav-icon" aria-hidden="true">⚙</span><span>Pengaturan</span></a></nav>
+      <div class="sidebar-footer"><span class="status-dot"></span> Mode lokal · Tanpa login</div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+        <div><p class="eyebrow">WORK MONITORING & ADMINISTRATION</p><h1>Data Pekerjaan</h1></div>
+        <div class="topbar-right"><span class="today-label" id="todayLabel"></span><span class="avatar">AD</span></div>
+      </header>
+      <div class="page-content">
+<section class="panel">
+  <div class="panel-heading"><div><h2>Tambah / Ubah Pekerjaan</h2><p>Lengkapi informasi pekerjaan pada formulir berikut.</p></div><span class="pill">Formulir data</span></div>
+  <form id="jobForm" class="form-grid">
+    <input type="hidden" id="jobId">
+    <label class="field field-span-2">Nama pekerjaan *<input id="jobName" required maxlength="100" placeholder="Contoh: Rekapitulasi laporan bulanan"></label>
+    <label class="field">Kategori<select id="jobCategory" required></select></label>
+    <label class="field">Penanggung jawab<select id="jobAssignee"><option value="">Belum ditentukan</option></select></label>
+    <label class="field">Tanggal mulai<input id="jobStart" type="date" required></label>
+    <label class="field">Deadline<input id="jobDeadline" type="date" required></label>
+    <label class="field">Prioritas<select id="jobPriority"><option>Rendah</option><option selected>Sedang</option><option>Tinggi</option><option>Mendesak</option></select></label>
+    <label class="field">Status<select id="jobStatus"><option>Belum Mulai</option><option>Dalam Proses</option><option>Ditunda</option><option>Selesai</option></select></label>
+    <label class="field">Progres (%)<input id="jobProgress" type="number" min="0" max="100" value="0"></label>
+    <label class="field field-span-2">Deskripsi / catatan<textarea id="jobDescription" rows="3" placeholder="Tuliskan keterangan pekerjaan..."></textarea></label>
+    <div class="form-actions field-span-2"><button class="btn btn-primary" type="submit" id="jobSubmit">Simpan Pekerjaan</button><button class="btn btn-secondary" type="button" id="jobReset">Kosongkan Form</button></div>
+  </form>
+</section>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Daftar Pekerjaan</h2><p>Kelola dan telusuri seluruh pekerjaan.</p></div><button class="btn btn-outline" id="exportJobs">↓ Export CSV</button></div>
+  <div class="toolbar"><input id="jobSearch" class="search-input" placeholder="Cari nama atau ID pekerjaan..."><select id="filterStatus"><option value="">Semua Status</option><option>Belum Mulai</option><option>Dalam Proses</option><option>Ditunda</option><option>Selesai</option></select><select id="filterPriority"><option value="">Semua Prioritas</option><option>Rendah</option><option>Sedang</option><option>Tinggi</option><option>Mendesak</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>ID</th><th>Nama Pekerjaan</th><th>Kategori</th><th>Penanggung Jawab</th><th>Deadline</th><th>Prioritas</th><th>Progres</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="jobsTable"></tbody></table></div>
+  <div class="table-footer"><span id="jobCount">0 data</span><button class="btn btn-small btn-secondary" id="printJobs">Cetak daftar</button></div>
+</section>
+</div>
+      <footer class="footer">WORKTRACK <span>•</span> Sistem Monitoring Pekerjaan</footer>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+</body>
+</html>

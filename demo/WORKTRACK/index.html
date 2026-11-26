@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WORKTRACK - Sistem Monitoring dan Administrasi Pekerjaan">
+  <title>Dashboard | WORKTRACK</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+</head>
+<body>
+  <div class="app-layout">
+    
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">W</span><span><strong>WORKTRACK</strong><small>Work Monitoring System</small></span>
+      </a>
+      <div class="nav-caption">MENU UTAMA</div>
+      <nav class="nav-menu"><a class="nav-link active" href="index.html"><span class="nav-icon" aria-hidden="true">▦</span><span>Dashboard</span></a><a class="nav-link" href="pages/pekerjaan.html"><span class="nav-icon" aria-hidden="true">▤</span><span>Data Pekerjaan</span></a><a class="nav-link" href="pages/monitoring.html"><span class="nav-icon" aria-hidden="true">▥</span><span>Monitoring</span></a><a class="nav-link" href="pages/petugas.html"><span class="nav-icon" aria-hidden="true">♙</span><span>Data Petugas</span></a><a class="nav-link" href="pages/kalender.html"><span class="nav-icon" aria-hidden="true">▦</span><span>Kalender</span></a><a class="nav-link" href="pages/deadline.html"><span class="nav-icon" aria-hidden="true">◷</span><span>Deadline</span></a></nav>
+      <div class="nav-caption">ADMINISTRASI</div>
+      <nav class="nav-menu"><a class="nav-link" href="pages/laporan.html"><span class="nav-icon" aria-hidden="true">▧</span><span>Laporan</span></a><a class="nav-link" href="pages/kategori.html"><span class="nav-icon" aria-hidden="true">◆</span><span>Kategori</span></a><a class="nav-link" href="pages/aktivitas.html"><span class="nav-icon" aria-hidden="true">◴</span><span>Aktivitas</span></a><a class="nav-link" href="pages/pengaturan.html"><span class="nav-icon" aria-hidden="true">⚙</span><span>Pengaturan</span></a></nav>
+      <div class="sidebar-footer"><span class="status-dot"></span> Mode lokal · Tanpa login</div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+        <div><p class="eyebrow">WORK MONITORING & ADMINISTRATION</p><h1>Dashboard</h1></div>
+        <div class="topbar-right"><span class="today-label" id="todayLabel"></span><span class="avatar">AD</span></div>
+      </header>
+      <div class="page-content">
+<section class="welcome-row">
+  <div><h2>Selamat datang di WORKTRACK</h2><p>Pantau pekerjaan, tenggat waktu, dan aktivitas administrasi dalam satu tempat.</p></div>
+  <a class="btn btn-primary" href="pages/pekerjaan.html">＋ Tambah Pekerjaan</a>
+</section>
+<section class="stats-grid" id="dashboardStats">
+  <article class="stat-card"><span class="stat-label">Total Pekerjaan</span><strong id="statTotal">0</strong><span class="stat-foot">Seluruh pekerjaan tercatat</span></article>
+  <article class="stat-card"><span class="stat-label">Selesai</span><strong id="statDone">0</strong><span class="stat-foot">Pekerjaan tuntas</span></article>
+  <article class="stat-card"><span class="stat-label">Dalam Proses</span><strong id="statProgress">0</strong><span class="stat-foot">Sedang dikerjakan</span></article>
+  <article class="stat-card"><span class="stat-label">Terlambat</span><strong id="statLate">0</strong><span class="stat-foot">Melewati deadline</span></article>
+</section>
+<section class="content-grid">
+  <article class="panel">
+    <div class="panel-heading"><div><h2>Ringkasan Status</h2><p>Komposisi pekerjaan berdasarkan status</p></div><a class="text-link" href="pages/monitoring.html">Lihat monitoring →</a></div>
+    <div id="statusSummary" class="status-summary"></div>
+  </article>
+  <article class="panel">
+    <div class="panel-heading"><div><h2>Perlu Perhatian</h2><p>Pekerjaan yang mendekati atau melewati deadline</p></div><a class="text-link" href="pages/deadline.html">Lihat semua →</a></div>
+    <div id="urgentList" class="compact-list"></div>
+  </article>
+</section>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Pekerjaan Terbaru</h2><p>Data pekerjaan yang terakhir ditambahkan</p></div><a class="text-link" href="pages/pekerjaan.html">Kelola pekerjaan →</a></div>
+  <div class="table-wrap"><table><thead><tr><th>ID</th><th>Nama Pekerjaan</th><th>Penanggung Jawab</th><th>Deadline</th><th>Progres</th><th>Status</th></tr></thead><tbody id="recentJobs"></tbody></table></div>
+</section>
+</div>
+      <footer class="footer">WORKTRACK <span>•</span> Sistem Monitoring Pekerjaan</footer>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+
+document.addEventListener("DOMContentLoaded",()=>{
+ const $=id=>document.getElementById(id);
+ function render(){const active=WT.jobs().filter(j=>j.status!=="Selesai"),late=active.filter(WT.isLate),today=active.filter(j=>j.deadline===WT.today()),week=active.filter(j=>{const d=WT.daysLeft(j.deadline);return d>=0&&d<=7});$("lateCount").textContent=late.length;$("todayCount").textContent=today.length;$("weekCount").textContent=week.length;const filter=$("deadlineFilter").value;let list=active;if(filter==="late")list=late;else if(filter==="today")list=today;else if(filter==="week")list=week;list.sort((a,b)=>a.deadline.localeCompare(b.deadline));const tb=$("deadlineTable");tb.replaceChildren();list.forEach(j=>{const tr=WT.el("tr");WT.cell(tr,j.name);WT.cell(tr,j.assignee||"-");WT.cell(tr,WT.fmtDate(j.deadline));const d=WT.daysLeft(j.deadline);WT.cell(tr,d<0?`${Math.abs(d)} hari terlambat`:d===0?"Hari ini":`${d} hari lagi`);const p=WT.cell(tr,"");p.append(WT.badge(j.priority,WT.priorityClass(j.priority)));const s=WT.cell(tr,"");s.append(WT.badge(WT.isLate(j)?"Terlambat":j.status,WT.isLate(j)?"badge-late":WT.statusClass(j.status)));tb.append(tr)});if(!list.length)WT.emptyRow(tb,6,"Tidak ada pekerjaan pada filter ini.")}
+ $("deadlineFilter").addEventListener("change",render);render();
+});

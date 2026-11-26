@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WORKTRACK - Sistem Monitoring dan Administrasi Pekerjaan">
+  <title>Kategori Pekerjaan | WORKTRACK</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/kategori.css">
+  <script src="../js/app.js" defer></script>
+  <script src="../js/kategori.js" defer></script>
+</head>
+<body>
+  <div class="app-layout">
+    
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">W</span><span><strong>WORKTRACK</strong><small>Work Monitoring System</small></span>
+      </a>
+      <div class="nav-caption">MENU UTAMA</div>
+      <nav class="nav-menu"><a class="nav-link" href="../index.html"><span class="nav-icon" aria-hidden="true">▦</span><span>Dashboard</span></a><a class="nav-link" href="pekerjaan.html"><span class="nav-icon" aria-hidden="true">▤</span><span>Data Pekerjaan</span></a><a class="nav-link" href="monitoring.html"><span class="nav-icon" aria-hidden="true">▥</span><span>Monitoring</span></a><a class="nav-link" href="petugas.html"><span class="nav-icon" aria-hidden="true">♙</span><span>Data Petugas</span></a><a class="nav-link" href="kalender.html"><span class="nav-icon" aria-hidden="true">▦</span><span>Kalender</span></a><a class="nav-link" href="deadline.html"><span class="nav-icon" aria-hidden="true">◷</span><span>Deadline</span></a></nav>
+      <div class="nav-caption">ADMINISTRASI</div>
+      <nav class="nav-menu"><a class="nav-link" href="laporan.html"><span class="nav-icon" aria-hidden="true">▧</span><span>Laporan</span></a><a class="nav-link active" href="kategori.html"><span class="nav-icon" aria-hidden="true">◆</span><span>Kategori</span></a><a class="nav-link" href="aktivitas.html"><span class="nav-icon" aria-hidden="true">◴</span><span>Aktivitas</span></a><a class="nav-link" href="pengaturan.html"><span class="nav-icon" aria-hidden="true">⚙</span><span>Pengaturan</span></a></nav>
+      <div class="sidebar-footer"><span class="status-dot"></span> Mode lokal · Tanpa login</div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+        <div><p class="eyebrow">WORK MONITORING & ADMINISTRATION</p><h1>Kategori Pekerjaan</h1></div>
+        <div class="topbar-right"><span class="today-label" id="todayLabel"></span><span class="avatar">AD</span></div>
+      </header>
+      <div class="page-content">
+<section class="panel">
+  <div class="panel-heading"><div><h2>Kelola Kategori</h2><p>Kategori membantu pengelompokan pekerjaan.</p></div></div>
+  <form id="categoryForm" class="inline-form"><input type="hidden" id="categoryId"><label class="field">Nama kategori<input id="categoryName" required placeholder="Nama kategori"></label><label class="field">Deskripsi<input id="categoryDescription" placeholder="Keterangan singkat"></label><button class="btn btn-primary" type="submit">Simpan Kategori</button><button class="btn btn-secondary" type="button" id="categoryReset">Reset</button></form>
+</section>
+<section class="panel"><div class="panel-heading"><div><h2>Daftar Kategori</h2><p>Kategori yang tersedia dalam aplikasi.</p></div></div><div id="categoryList" class="category-list"></div></section>
+</div>
+      <footer class="footer">WORKTRACK <span>•</span> Sistem Monitoring Pekerjaan</footer>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+</body>
+</html>
