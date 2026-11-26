@@ -4,7 +4,7 @@ window.PORTFOLIO_CONFIG = {
   tagline: "Administrasi | Operasional | Pemetaan | Web Enthusiast",
   lokasi: "Probolinggo, Jawa Timur",
   intro:
-    "LLulusan S1 Teknik Informatika Universitas Nurul Jadid dengan pengalaman kerja di bidang pemetaan, pengolahan data, dan operasional. Memiliki pemahaman yang baik tentang komputer serta keterampilan dalam pengembangan aplikasi website berbasis Front-End. Berpengalaman dalam kegiatan organisasi dan program pengabdian masyarakat.",
+    "Lulusan S1 Teknik Informatika Universitas Nurul Jadid dengan pengalaman kerja di bidang pemetaan, pengolahan data, dan operasional. Memiliki pemahaman yang baik tentang komputer serta keterampilan dalam pengembangan aplikasi website berbasis Front-End. Berpengalaman dalam kegiatan organisasi dan program pengabdian masyarakat.",
   tentang:
     "Memiliki kemampuan pemecahan masalah yang baik, ketelitian, komunikasi, dan kerja sama tim. Adaptif, bertanggung jawab, serta berkomitmen untuk terus mengembangkan keterampilan dan memberikan kontribusi positif di lingkungan kerja.",
   pendidikan1: "SMKN 2 Kraksaan | Teknik Gambar Bangunan | 2015-2018",
