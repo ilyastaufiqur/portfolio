@@ -9,7 +9,7 @@ window.PORTFOLIO_CONFIG = {
     "Memiliki kemampuan pemecahan masalah yang baik, ketelitian, komunikasi, dan kerja sama tim. Adaptif, bertanggung jawab, serta berkomitmen untuk terus mengembangkan keterampilan dan memberikan kontribusi positif di lingkungan kerja.",
   pendidikan1: "SMKN 2 Kraksaan | Teknik Gambar Bangunan | 2015-2018",
   pendidikan: "Universitas Nurul Jadid | Informatika | 2018-2022",
-  whatsapp: "08158314170", // contoh: '6281234567890' (tanpa tanda +)
+  whatsapp: "6281548314170", // contoh: '6281234567890' (tanpa tanda +)
   email: "ilyastr9@gmail.com", // contoh: 'nama@email.com'
   instagram:
     "https://www.instagram.com/ilyastaufiqurrhmn_?cplk=MTE1Zmg5cDlhNGJ0cg==", // tautan lengkap profil Instagram
